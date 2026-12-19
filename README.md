@@ -102,7 +102,8 @@ Cognita queries public data sources and services, including:
 - **Certificate Transparency logs:** [crt.sh](https://crt.sh) and [Cert Spotter](https://sslmate.com/certspotter/)
 - **Network, geolocation and passive DNS:** [RIPEstat](https://stat.ripe.net), [MaxMind GeoLite2](https://www.maxmind.com) with [KeyCDN](https://tools.keycdn.com/geo) as fallback, and [mnemonic](https://www.mnemonic.io)
 - **Vulnerability data:** [NVD](https://nvd.nist.gov), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [FIRST EPSS](https://www.first.org/epss/)
-- **Threat intelligence:** [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch), [SANS ISC DShield](https://isc.sans.edu), [GreyNoise](https://www.greynoise.io), [Shodan](https://www.shodan.io) and the [Tor Project](https://www.torproject.org) exit list
+- **Threat intelligence:** [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch), [SANS ISC DShield](https://isc.sans.edu), [Shodan](https://www.shodan.io) and the [Tor Project](https://www.torproject.org) exit list
+- **Scanner and attacker reputation:** [IPsum](https://github.com/stamparm/ipsum), [blocklist.de](https://www.blocklist.de), [CINS Army](https://cinsscore.com), [Emerging Threats](https://rules.emergingthreats.net), the [SANS ISC](https://isc.sans.edu) research-scanner list and the published crawler ranges of Google, Bing and OpenAI
 - **Blocklists:** [Spamhaus](https://www.spamhaus.org) (DROP and ZEN), [FireHOL](https://iplists.firehol.org), [SpamCop](https://www.spamcop.net) and [Barracuda](https://www.barracudacentral.org)
 - **Web and URL data:** [urlscan.io](https://urlscan.io), the [Wayback Machine](https://archive.org/web/), the [Tranco](https://tranco-list.eu) ranking and the [HSTS preload list](https://hstspreload.org)
 - **Web security scans:** [Astur](https://astur.fmelo.net)
