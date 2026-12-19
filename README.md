@@ -5,7 +5,7 @@
 <h1 align="center">Cognita</h1>
 
 <p align="center">
-  A remote <a href="https://modelcontextprotocol.io">MCP</a> server with 51 read-only, keyless tools that AI agents use to research a website, domain or IP: web security, DNS, TLS, email, OSINT and threat intel.
+  A remote <a href="https://modelcontextprotocol.io">MCP</a> server with 54 read-only, keyless tools that AI agents use to research a website, domain or IP: web security, DNS, TLS, email, OSINT and threat intel.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ Cognita gives an AI assistant the reconnaissance toolkit a security analyst woul
 - **Remote and hosted** — nothing to install or run locally.
 - **No API key, no sign-in** — connect and use it.
 - **Read-only** — the tools look things up; none of them changes anything on your side.
-- **51 tools** — from a single DNS lookup to a one-shot `investigate` that combines several checks.
+- **54 tools** — from a single DNS lookup to a one-shot `investigate` that combines several checks.
 
 ## Connect
 
@@ -69,7 +69,8 @@ Once connected, ask your assistant things like:
 - *"Investigate example.com and summarise the security posture."*
 - *"Check SPF, DKIM and DMARC for example.com. Could someone spoof this domain?"*
 - *"Is the TLS certificate on example.com healthy? When does it expire?"*
-- *"Is 203.0.113.7 on any blocklist, and what network does it belong to?"*
+- *"Is 45.83.66.10 on any blocklist, and what network does it belong to?"*
+- *"Where does http://example.com redirect, and is its mail protected by DANE?"*
 - *"Is CVE-2024-3094 in CISA's KEV catalog? What's its EPSS score?"*
 - *"Find look-alike domains for example.com."*
 
@@ -80,19 +81,19 @@ Once connected, ask your assistant things like:
 | **One-shot** | `investigate`, `host_exposure`, `scan_site` |
 | **DNS** | `dns_lookup`, `dns_propagation`, `reverse_dns`, `passive_dns`, `caa_dnssec`, `mx_lookup`, `zone_transfer_check` |
 | **TLS and certificates** | `tls_certificate`, `tls_posture`, `cert_transparency`, `ct_org_search`, `cert_revocation`, `hsts_preload_check` |
-| **Email security** | `email_posture`, `spf_check`, `spf_expand`, `dkim_lookup`, `dmarc_check`, `spoofability`, `email_header_analyzer` |
-| **IP and domain reputation** | `ip_reputation`, `ip_reputation_aggregate`, `ip_blocklist_check`, `blacklist_check`, `dshield_ip_check`, `feodo_c2_check`, `tor_exit_check`, `tranco_rank` |
+| **Email security** | `email_posture`, `dane_tlsa`, `spf_check`, `spf_expand`, `dkim_lookup`, `dmarc_check`, `spoofability`, `email_header_analyzer` |
+| **IP and domain reputation** | `ip_reputation`, `ip_reputation_aggregate`, `ip_blocklist_check`, `blacklist_check`, `dshield_ip_check`, `feodo_c2_check`, `sslbl_check`, `tor_exit_check`, `tranco_rank` |
 | **Network** | `asn_geoip`, `asn_prefixes`, `asn_relations`, `rpki_validation`, `geo_route` |
 | **Registration and contacts** | `rdap`, `abuse_contact`, `disclosure_contacts`, `security_txt` |
 | **Vulnerability intelligence** | `cve_lookup`, `cve_triage`, `kev_check`, `epss_score` |
-| **Web and history** | `robots_sitemap`, `wayback_snapshot`, `wayback_urls`, `urlscan_lookup` |
+| **Web and history** | `redirect_chain`, `robots_sitemap`, `wayback_snapshot`, `wayback_urls`, `urlscan_lookup` |
 | **Related assets and abuse** | `related_domains`, `subdomain_takeover_check`, `typosquat_scan` |
 
 Your client lists each tool with its description and parameters when it connects.
 
 ## Notes on use
 
-Most tools query public data sources (DNS, certificate logs, public blocklists, vulnerability feeds). A few, such as `scan_site`, `zone_transfer_check` and `typosquat_scan`, make requests towards the target you name. Use Cognita only on domains, hosts and networks you own or are authorised to assess.
+Most tools query public data sources (DNS, certificate logs, public blocklists, vulnerability feeds). A few, such as `scan_site`, `redirect_chain`, `zone_transfer_check` and `typosquat_scan`, make requests towards the target you name. Private, reserved and documentation addresses are refused, and malformed host names are rejected before any lookup. Use Cognita only on domains, hosts and networks you own or are authorised to assess.
 
 ## Data sources
 
@@ -102,7 +103,7 @@ Cognita queries public data sources and services, including:
 - **Certificate Transparency logs:** [crt.sh](https://crt.sh) and [Cert Spotter](https://sslmate.com/certspotter/)
 - **Network, geolocation and passive DNS:** [RIPEstat](https://stat.ripe.net), [MaxMind GeoLite2](https://www.maxmind.com) with [KeyCDN](https://tools.keycdn.com/geo) as fallback, and [mnemonic](https://www.mnemonic.io)
 - **Vulnerability data:** [NVD](https://nvd.nist.gov), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [FIRST EPSS](https://www.first.org/epss/)
-- **Threat intelligence:** [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch), [SANS ISC DShield](https://isc.sans.edu), [Shodan](https://www.shodan.io) and the [Tor Project](https://www.torproject.org) exit list
+- **Threat intelligence:** [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch) and [SSL Blacklist](https://sslbl.abuse.ch), [SANS ISC DShield](https://isc.sans.edu), [Shodan](https://www.shodan.io) and the [Tor Project](https://www.torproject.org) exit list
 - **Scanner and attacker reputation:** [IPsum](https://github.com/stamparm/ipsum), [blocklist.de](https://www.blocklist.de), [CINS Army](https://cinsscore.com), [Emerging Threats](https://rules.emergingthreats.net), the [SANS ISC](https://isc.sans.edu) research-scanner list and the published crawler ranges of Google, Bing and OpenAI
 - **Blocklists:** [Spamhaus](https://www.spamhaus.org) (DROP and ZEN), [FireHOL](https://iplists.firehol.org), [SpamCop](https://www.spamcop.net) and [Barracuda](https://www.barracudacentral.org)
 - **Web and URL data:** [urlscan.io](https://urlscan.io), the [Wayback Machine](https://archive.org/web/), the [Tranco](https://tranco-list.eu) ranking and the [HSTS preload list](https://hstspreload.org)
