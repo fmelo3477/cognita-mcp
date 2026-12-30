@@ -121,7 +121,7 @@ All trademarks and data belong to their respective owners. Cognita is not affili
 
 ## Listing
 
-Published in the official MCP Registry as `net.fmelo/cognita`.
+Listed in the Claude connectors directory, and published in the official MCP Registry as `net.fmelo/cognita`.
 
 ## About this repository
 
