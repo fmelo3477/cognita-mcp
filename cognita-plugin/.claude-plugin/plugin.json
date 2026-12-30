@@ -1,0 +1,13 @@
+{
+  "name": "cognita",
+  "version": "1.0.0",
+  "description": "Audit domains, check email security and triage IPs with the Cognita MCP server.",
+  "author": { "name": "Fernando Melo", "url": "https://fmelo.net" },
+  "homepage": "https://cognita.fmelo.net/docs",
+  "repository": "https://github.com/fmelo3477/cognita-mcp",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://cognita.fmelo.net/docs",
+  "privacyPolicyUrl": "https://cognita.fmelo.net/privacy",
+  "keywords": ["security", "dns", "tls", "email", "osint"]
+}
