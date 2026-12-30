@@ -121,7 +121,7 @@ All trademarks and data belong to their respective owners. Cognita is not affili
 
 ## Listing
 
-Listed in the Claude connectors directory, and published in the official MCP Registry as `net.fmelo/cognita`.
+Listed in the Claude directory as a connector and as a [plugin](cognita-plugin) with three skills (`audit-domain`, `email-check`, `ip-triage`), and published in the official MCP Registry as `net.fmelo/cognita`.
 
 ## About this repository
 
